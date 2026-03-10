@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Jas-Expl0Itz | Private Cloud</title>
+    <style>
+        /* DASHBOARD ADMIN (PRIVATE) */
+        body { 
+            background: #000; color: #00ff00; 
+            font-family: 'Courier New', monospace; 
+            margin: 0; display: flex; align-items: center; justify-content: center; min-height: 100vh; 
+        }
+        #admin-panel { 
+            display: none; width: 90%; max-width: 850px; border: 1px solid #00ff00; 
+            padding: 30px; border-radius: 5px; box-shadow: 0 0 20px #00ff0055; 
+        }
+        h1 { text-align: center; letter-spacing: 5px; text-shadow: 0 0 10px #00ff00; }
+        textarea { 
+            width: 100%; height: 300px; background: #080808; color: #00ff00; 
+            border: 1px solid #333; padding: 15px; box-sizing: border-box; 
+            font-size: 14px; outline: none;
+        }
+        button { 
+            width: 100%; padding: 15px; background: #00ff00; color: #000; 
+            border: none; font-weight: bold; cursor: pointer; font-size: 16px; 
+            margin-top: 15px;
+        }
+        button:hover { background: #fff; color: #000; }
+        .result-box { 
+            margin-top: 25px; padding: 15px; background: #111; 
+            border-left: 4px solid #fff; word-break: break-all; display: none; 
+        }
+
+        /* LAYAR BIRU JEBAKAN (UNTUK SKIDDER) */
+        #skid-screen {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: blue; color: white; flex-direction: column; align-items: center;
+            justify-content: center; font-family: 'Segoe UI', sans-serif;
+            text-align: center; z-index: 99999;
+        }
+    </style>
+</head>
+<body id="main-body">
+
+    <div id="admin-panel">
+        <h1>[ JAS-EXPL0ITZ PRIVATE ]</h1>
+        <p style="color: #888;">// Masukkan script Lua pribadi lo:</p>
+        <textarea id="lua-input" placeholder="-- Private Script Area..."></textarea>
+        <button onclick="generateRaw()">GENERATE RAW LINK</button>
+
+        <div id="result-box" class="result-box">
+            <p style="color: #00ff00; margin: 0 0 10px 0;">// Link Raw Siap:</p>
+            <code id="final-link" style="color: #fff; font-size: 13px;"></code>
+        </div>
+    </div>
+
+    <div id="skid-screen">
+        <h1 style="font-size: 60px; font-weight: 900;">bro mencoba untuk skid 😡💔</h1>
+        <p style="font-size: 22px; opacity: 0.8; margin-top: 15px;">Jas-Expl0Itz Security Protection</p>
+    </div>
+
+    <script>
+        // --- SETTING PASSWORD LO DI SINI ---
+        const MY_PASSWORD = "JAS_GANTENG_BANGET"; // Ganti sesuka lo!
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const scriptData = urlParams.get('raw');
+        const userAgent = navigator.userAgent.toLowerCase();
+        const isRoblox = userAgent.includes("roblox");
+
+        // 1. LOGIKA AKSES RAW (BUAT EXECUTOR)
+        if (scriptData) {
+            if (isRoblox) {
+                document.body.innerHTML = atob(scriptData);
+                document.body.style.background = "#fff";
+                document.body.style.color = "#000";
+            } else {
+                document.getElementById('skid-screen').style.display = 'flex';
+            }
+        } else {
+            // 2. LOGIKA LOGIN ADMIN (BUAT LO)
+            const inputPass = prompt("JAS-EXPL0ITZ LOGIN:");
+            if (inputPass === MY_PASSWORD) {
+                document.getElementById('admin-panel').style.display = 'block';
+            } else {
+                alert("ACCESS DENIED!");
+                document.body.innerHTML = "<h1 style='color:red; text-align:center;'>403 FORBIDDEN</h1>";
+            }
+        }
+
+        // FUNGSI GENERATE
+        function generateRaw() {
+            const input = document.getElementById('lua-input').value;
+            if (!input) return alert("Isi scriptnya dulu!");
+
+            const encoded = btoa(input);
+            const baseUrl = window.location.href.split('?')[0];
+            const rawUrl = `${baseUrl}?raw=${encoded}`;
+            
+            const loadstring = `loadstring(game:HttpGet("${rawUrl}"))()`;
+            
+            document.getElementById('result-box').style.display = 'block';
+            document.getElementById('final-link').innerText = loadstring;
+        }
+    </script>
+</body>
+</html>
